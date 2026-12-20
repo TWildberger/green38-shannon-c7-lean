@@ -18,11 +18,17 @@ keywords:
   - Polak-Schrijver construction
   - CUDA combinatorics
 abstract: >-
-  Unconditional, sorry-free, native_decide-free, custom-axiom-free stock-Mathlib Lean 4.36.0
-  formalization of the Polak–Schrijver 367^(1/5) lower bound on the Shannon capacity of C_7
-  (Ben Green's Open Problem 38 / Terry Tao Optimization Constant 9a), matching
-  FormalConjectures/GreensOpenProblems/38.lean in google-deepmind/formal-conjectures verbatim on
-  all definitions and proving Green38.card_367_mem_validCardinalities_five,
-  Green38.validCardinalities_mul, Green38.validCardinalities_succ,
-  Green38.pow_367_div_five_mem_validCardinalities, Green38.pow_367_div_five_le_largestAdmissible,
-  and Green38.green_38.variants.best_lower (Green38.green_38_variants_best_lower).
+  Stock-Mathlib Lean 4.36.0 formalization of the Polak–Schrijver 367^(1/5) fifth-power lower bound
+  on the Shannon capacity of C_7 (Ben Green's Open Problem 38, variant
+  Green38.green_38.variants.best_lower), with zero sorrys in Solution.lean and Green38Proofs/*
+  (excluding deliberate Comparator challenge placeholders in Challenge.lean), zero native_decide,
+  and zero custom axioms. Definitionally inlines F_7 n := Fin n -> ZMod 7 from
+  FormalConjecturesForMathlib/Data/ZMod/Fp.lean and matches
+  FormalConjectures/GreensOpenProblems/38.lean in google-deepmind/formal-conjectures (commit
+  6a5b92145f554e549ed442c6643794b8ecf62431) verbatim on Green38.IntersectsOnlyAtZero,
+  Green38.ValidCardinalities, Green38.LargestAdmissibleCardinality, Green38.C_1,
+  Green38.green_38.test_zero_mem_validCardinalities, Green38.green_38.test_bound_above, and
+  Green38.green_38.variants.best_lower, while also proving
+  Green38.card_367_mem_validCardinalities_five, Green38.validCardinalities_mul,
+  Green38.validCardinalities_succ, Green38.pow_367_div_five_mem_validCardinalities,
+  Green38.pow_367_div_five_le_largestAdmissible, and Green38.green_38_variants_best_lower.

@@ -2,30 +2,43 @@ version: v0.4
 project:
   name: 'Ben Green''s Open Problem 38: Polak–Schrijver 367^(1/5) Shannon Capacity Lower Bound for C_7'
   description: >-
-    Unconditional Lean 4.36.0 stock-Mathlib formalization matching
-    FormalConjectures/GreensOpenProblems/38.lean and FormalConjecturesForMathlib/Data/ZMod/Fp.lean
-    in google-deepmind/formal-conjectures verbatim on F_7, Green38.IntersectsOnlyAtZero,
-    Green38.ValidCardinalities, Green38.LargestAdmissibleCardinality, and Green38.C_1, and proving
-    all public theorems with zero sorrys, zero custom axioms, and zero native_decide
-    ([propext, Classical.choice, Quot.sound] only):
-    (1) Green38.card_367_mem_validCardinalities_five (explicit 367-element independent set in
-    C_7^{boxtimes 5} subset F_7^5 discovered via a 65,536-shift NVIDIA CUDA Kronecker tensor sweep
-    on Modal Serverless GPU and certified in 23 WHNF-sliced top-level := rfl chunks without ever
-    constructing A - A in kernel WHNF);
-    (2) Green38.validCardinalities_mul and Green38.validCardinalities_succ (strong-product
+    Lean 4.36.0 stock-Mathlib formalization of the Polak–Schrijver fifth-power lower bound
+    Theta(C_7) >= 367^(1/5) on the Shannon capacity of the 7-cycle C_7 (Ben Green's Open Problem 38,
+    Polak–Schrijver variant Green38.green_38.variants.best_lower). To avoid importing
+    FormalConjecturesUtil, F_7 n := Fin n -> ZMod 7 is definitionally inlined from
+    FormalConjecturesForMathlib/Data/ZMod/Fp.lean, while Green38.IntersectsOnlyAtZero,
+    Green38.ValidCardinalities, Green38.LargestAdmissibleCardinality, Green38.C_1,
+    Green38.green_38.test_zero_mem_validCardinalities, Green38.green_38.test_bound_above, and
+    Green38.green_38.variants.best_lower match FormalConjectures/GreensOpenProblems/38.lean in
+    google-deepmind/formal-conjectures (commit 6a5b92145f554e549ed442c6643794b8ecf62431) verbatim.
+    All nine declarations selected in comparator.json are proved in Solution.lean and
+    Green38Proofs/* with zero sorrys (excluding the deliberate Comparator challenge placeholders in
+    Challenge.lean), zero custom axioms, and zero native_decide ([propext, Classical.choice,
+    Quot.sound] only):
+    (1) Green38.green_38.test_zero_mem_validCardinalities and Green38.green_38.test_bound_above
+    (non-emptiness 0 in ValidCardinalities n and upper bound BddAbove (ValidCardinalities n));
+    (2) Green38.card_367_mem_validCardinalities_five (367 in ValidCardinalities 5, witnessed by an
+    explicit 367-element independent set Green38Proofs.witnessFinset367 in C_7^{boxtimes 5} subset
+    F_7^5 found via a 65,536-shift CUDA Kronecker sweep and certified in 23 WHNF-sliced top-level
+    := rfl chunks without constructing A - A in kernel WHNF);
+    (3) Green38.validCardinalities_mul and Green38.validCardinalities_succ (strong-product
     supermultiplicativity and zero-coordinate embedding monotonicity);
-    (3) Green38.pow_367_div_five_mem_validCardinalities and
-    Green38.pow_367_div_five_le_largestAdmissible (explicit non-asymptotic bound
-    367^(floor(n/5)) <= alpha(C_7^{boxtimes n}) for all n in N); and
-    (4) Green38.green_38.variants.best_lower / Green38.green_38_variants_best_lower
-    (Polak & Schrijver 2019 / Polak 2020 Section 9.1 asymptotic lower bound
-    (C_1 - epsilon)^n <= LargestAdmissibleCardinality n for every epsilon in (0, C_1) where
-    C_1 = 367^(1/5)).
+    (4) Green38.pow_367_div_five_mem_validCardinalities and
+    Green38.pow_367_div_five_le_largestAdmissible (non-asymptotic fifth-power bound
+    367^(n / 5) <= LargestAdmissibleCardinality n for all n in N); and
+    (5) Green38.green_38.variants.best_lower and its flat-name alias
+    Green38.green_38_variants_best_lower (Polak & Schrijver 2019 / Polak 2020 Section 9.1 asymptotic
+    lower bound: for every epsilon in (0, C_1) where C_1 = 367^(1/5), eventually
+    (C_1 - epsilon)^n <= LargestAdmissibleCardinality n). The exact Shannon capacity of C_7 and
+    subsequent 2026 lower-bound improvements (green_38.lower) are outside the scope of this
+    development. Formalization priority for Green38.green_38.variants.best_lower beyond a December
+    2026 search of Mathlib, google-deepmind/formal-conjectures, the Palomar Registry, and GitHub is
+    unknown.
   authors:
-  - 'Tyler Wildberger (ORCID: 0009-0004-8896-0539)'
+  - Tyler Wildberger
   license: Apache-2.0
   responsible_maintainers:
-  - 'Tyler Wildberger (ORCID: 0009-0004-8896-0539)'
+  - Tyler Wildberger
 classification:
   arxiv:
   - math.CO
@@ -44,36 +57,49 @@ sources:
   location: 'arXiv:2005.02945 (2020), Section 9.1 (joint construction with Alexander Schrijver)'
   note: >-
     Establishes alpha(C_7^{boxtimes 5}) >= 367 via shifted circular-orbit quantization from
-    C_{108,382}^{boxtimes 5} plus residual maximum independent set completion, yielding Shannon
-    capacity lower bound Theta(C_7) >= 367^(1/5) >= 3.257865.
+    C_{108,382}^{boxtimes 5} plus residual maximum independent set completion, yielding the
+    asymptotic lower bound (C_1 - epsilon)^n <= LargestAdmissibleCardinality n for every
+    epsilon in (0, C_1) with C_1 = 367^(1/5) (Green38.card_367_mem_validCardinalities_five,
+    Green38.green_38.variants.best_lower).
 - title: '100 open problems (Problem 38: Shannon capacity of C_7)'
   authors:
   - Ben Green
   type: paper
-  relationship: formalizes
+  relationship: background
   id: https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf#problem.38
   location: 'Problem 38'
   note: >-
     Poses the determination and improvement of asymptotic lower and upper bounds on the Shannon
-    capacity of the 7-cycle C_7.
-- title: 'FormalConjectures/GreensOpenProblems/38.lean'
-  authors:
-  - The Formal Conjectures Authors
-  type: web
-  relationship: formalizes
-  id: https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/GreensOpenProblems/38.lean
-  location: https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/GreensOpenProblems/38.lean
-  license: Apache-2.0
+    capacity of the 7-cycle C_7; this repository formalizes the Polak–Schrijver 367^(1/5) lower
+    bound recorded at the time of Green's list, while the exact capacity Theta(C_7) remains open.
+related_formalizations:
+- id: https://github.com/google-deepmind/formal-conjectures/blob/6a5b92145f554e549ed442c6643794b8ecf62431/FormalConjectures/GreensOpenProblems/38.lean
+  relationship: builds-on
   note: >-
-    Upstream Lean specification mirrored token-for-token in Challenge.lean and Solution.lean.
+    Supplies the Lean problem definitions Green38.IntersectsOnlyAtZero, Green38.ValidCardinalities,
+    Green38.LargestAdmissibleCardinality, and Green38.C_1, the sanity-check statements
+    Green38.green_38.test_zero_mem_validCardinalities and Green38.green_38.test_bound_above, and the
+    target theorem statement Green38.green_38.variants.best_lower (with F_7 n := Fin n -> ZMod 7
+    inlined from FormalConjecturesForMathlib/Data/ZMod/Fp.lean at the same commit).
+- id: https://github.com/spectra-research/shannon-capacity-lean
+  relationship: independent
+  note: >-
+    Independent Lean formalization by Buys, Polak, and Zuiddam (2026, arXiv:2607.29681) of stronger
+    recursive Shannon-capacity lower bounds for odd cycles (including Theta(C_7) > 3.2588); see also
+    PALOMAR-2026-12-04-000055 for Lovasz's upper bound Green38.green_38.variants.best_upper.
+    Formalization priority for the specific fifth-power declaration Green38.green_38.variants.best_lower
+    beyond a December 2026 search of Mathlib, google-deepmind/formal-conjectures, the Palomar
+    Registry, and GitHub is unknown.
 status:
   scope: >-
-    Complete unconditional proofs of Green38.card_367_mem_validCardinalities_five,
+    Complete proofs in Solution.lean and Green38Proofs/* of all nine declarations selected in
+    comparator.json: Green38.green_38.test_zero_mem_validCardinalities,
+    Green38.green_38.test_bound_above, Green38.card_367_mem_validCardinalities_five,
     Green38.validCardinalities_mul, Green38.validCardinalities_succ,
     Green38.pow_367_div_five_mem_validCardinalities,
-    Green38.pow_367_div_five_le_largestAdmissible,
-    Green38.green_38.variants.best_lower, and Green38.green_38_variants_best_lower
-    (0 sorrys, 0 custom axioms, 0 native_decide).
+    Green38.pow_367_div_five_le_largestAdmissible, Green38.green_38.variants.best_lower, and
+    Green38.green_38_variants_best_lower over stock Mathlib v4.36.0 (0 sorrys in Solution.lean and
+    Green38Proofs/*, 0 custom axioms, 0 native_decide).
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -89,25 +115,38 @@ automation:
     tool_setup: >-
       65,536-shift batched 5-axis Kronecker CUDA discovery on NVIDIA A10 (Modal Serverless GPU)
       paired with Lean 4.36.0 stock-Mathlib 23-chunk WHNF-sliced formalization verified via
-      Audit.lean and fresh leanchecker replay.
+      compile-time Audit.lean (intra-repository Challenge.lean/Solution.lean definition-prefix and
+      collectAxioms check) and fresh leanchecker replay.
 fidelity:
-  divergences: []
+  divergences: ''
 review:
   status: >-
-    Reviewed for verbatim specification alignment with FormalConjectures/GreensOpenProblems/38.lean
-    and FormalConjecturesForMathlib/Data/ZMod/Fp.lean, 6-kernel WHNF arena safety (23 independent
-    16-row := rfl suffix chunks with zero kernel evaluation of A - A), zero sorrys / zero
-    native_decide hygiene, and standard axiom footprint [propext, Classical.choice, Quot.sound].
+    Reviewed by direct source comparison against FormalConjectures/GreensOpenProblems/38.lean and
+    FormalConjecturesForMathlib/Data/ZMod/Fp.lean at google-deepmind/formal-conjectures commit
+    6a5b92145f554e549ed442c6643794b8ecf62431, intra-repository Challenge.lean/Solution.lean
+    definition-block identity and axiom footprint [propext, Classical.choice, Quot.sound] via
+    Audit.lean, 23-chunk WHNF reduction safety, and zero sorry / zero native_decide hygiene across
+    Solution.lean and Green38Proofs/*.
   reviewers:
-  - 'Tyler Wildberger (ORCID: 0009-0004-8896-0539)'
+  - Tyler Wildberger
 alignment:
   namespace: Green38
   statements:
+  - source: 'FormalConjectures/GreensOpenProblems/38.lean (non-emptiness sanity check)'
+    lean: Green38.green_38.test_zero_mem_validCardinalities
+    module: Solution
+    status: proved
+    note: Proves 0 in ValidCardinalities n for every n in N via the empty Finset.
+  - source: 'FormalConjectures/GreensOpenProblems/38.lean (upper-bound sanity check)'
+    lean: Green38.green_38.test_bound_above
+    module: Solution
+    status: proved
+    note: Proves BddAbove (ValidCardinalities n) for every n in N via the ambient cardinality bound 7^n.
   - source: 'Polak & Schrijver [Po20, Section 9.1] (alpha(C_7^{boxtimes 5}) >= 367)'
     lean: Green38.card_367_mem_validCardinalities_five
     module: Solution
     status: proved
-    note: Certifies a 367-element independent set in C_7^{boxtimes 5} subset F_7^5 via 23 WHNF-sliced base-7 separation chunks.
+    note: Proves 367 in ValidCardinalities 5 via the explicit 367-element Finset Green38Proofs.witnessFinset367 certified in 23 WHNF-sliced base-7 separation chunks.
   - source: 'Strong-product supermultiplicativity of C_7^{boxtimes (m+k)}'
     lean: Green38.validCardinalities_mul
     module: Solution
@@ -118,6 +157,11 @@ alignment:
     module: Solution
     status: proved
     note: Proves a in ValidCardinalities m -> a in ValidCardinalities (m + 1).
+  - source: 'Fifth-power product membership 367^(n/5) in ValidCardinalities n'
+    lean: Green38.pow_367_div_five_mem_validCardinalities
+    module: Solution
+    status: proved
+    note: Proves 367 ^ (n / 5) in ValidCardinalities n for all n in N.
   - source: 'Non-asymptotic fifth-power product bound 367^(n/5) <= LargestAdmissibleCardinality n'
     lean: Green38.pow_367_div_five_le_largestAdmissible
     module: Solution
@@ -127,8 +171,8 @@ alignment:
     lean: Green38.green_38.variants.best_lower
     module: Solution
     status: proved
-    note: Proves forall epsilon in (0, C_1), eventually (C_1 - epsilon)^n <= LargestAdmissibleCardinality n.
-  - source: 'Flat underscore alias of FormalConjectures/GreensOpenProblems/38.lean L116-118'
+    note: Proves forall epsilon in Set.Ioo 0 C_1, eventually (C_1 - epsilon)^n <= LargestAdmissibleCardinality n.
+  - source: 'Flat underscore alias of Green38.green_38.variants.best_lower'
     lean: Green38.green_38_variants_best_lower
     module: Solution
     status: proved

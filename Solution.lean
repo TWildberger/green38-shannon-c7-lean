@@ -27,12 +27,13 @@ set_option relaxedAutoImplicit false
 /-!
 # Ben Green's Open Problem 38: Shannon Capacity of $C_7$ (`Solution.lean`)
 
-Complete unconditional stock-Mathlib `v4.36.0` solution matching `Challenge.lean` and
-`FormalConjectures/GreensOpenProblems/38.lean` +
-`FormalConjecturesForMathlib/Data/ZMod/Fp.lean` in `google-deepmind/formal-conjectures`
-verbatim on `𝔽₇`, `Green38.IntersectsOnlyAtZero`, `Green38.ValidCardinalities`,
-`Green38.LargestAdmissibleCardinality`, and `Green38.C₁`, and discharging all public theorems
-with zero `sorry`s, zero custom axioms, and zero `native_decide`.
+Complete stock-Mathlib `v4.36.0` solution matching the local `Challenge.lean` definition block
+(definitionally inlining `𝔽₇` from `FormalConjecturesForMathlib/Data/ZMod/Fp.lean` and matching
+`FormalConjectures/GreensOpenProblems/38.lean` at `google-deepmind/formal-conjectures` commit
+`6a5b92145f554e549ed442c6643794b8ecf62431` verbatim on `Green38.IntersectsOnlyAtZero`,
+`Green38.ValidCardinalities`, `Green38.LargestAdmissibleCardinality`, and `Green38.C₁`), and
+discharging all nine declarations selected in `comparator.json` in `Solution.lean` and
+`Green38Proofs/*` with zero `sorry`s, zero custom axioms, and zero `native_decide`.
 -/
 
 @[expose] public section

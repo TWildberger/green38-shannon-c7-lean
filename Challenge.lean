@@ -26,13 +26,14 @@ set_option relaxedAutoImplicit false
 /-!
 # Ben Green's Open Problem 38: Shannon Capacity of $C_7$ (`Challenge.lean`)
 
-Unconditional stock-Mathlib `v4.36.0` challenge specification matching
-`FormalConjectures/GreensOpenProblems/38.lean` and
-`FormalConjecturesForMathlib/Data/ZMod/Fp.lean` in `google-deepmind/formal-conjectures`
-verbatim on `𝔽₇`, `Green38.IntersectsOnlyAtZero`, `Green38.ValidCardinalities`,
-`Green38.LargestAdmissibleCardinality`, `Green38.C₁`, and the Polak–Schrijver $367^{1/5}$
-asymptotic lower bound (`Green38.green_38.variants.best_lower` /
-`Green38.green_38_variants_best_lower`).
+Stock-Mathlib `v4.36.0` Comparator challenge specification (with deliberate `sorry` placeholders)
+definitionally inlining `𝔽₇` (`Fin n → ZMod 7`) from `FormalConjecturesForMathlib/Data/ZMod/Fp.lean`
+and matching `FormalConjectures/GreensOpenProblems/38.lean` in `google-deepmind/formal-conjectures`
+(commit `6a5b92145f554e549ed442c6643794b8ecf62431`) verbatim on `Green38.IntersectsOnlyAtZero`,
+`Green38.ValidCardinalities`, `Green38.LargestAdmissibleCardinality`, `Green38.C₁`,
+`Green38.green_38.test_zero_mem_validCardinalities`, `Green38.green_38.test_bound_above`, and
+`Green38.green_38.variants.best_lower`, together with the companion fifth-power Polak–Schrijver
+declarations selected in `comparator.json`.
 
 *References:*
 - [100 open problems](https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf#problem.38)
