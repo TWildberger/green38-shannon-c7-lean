@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+title: "Ben Green's Open Problem 38: Polak–Schrijver 367^(1/5) Shannon Capacity Lower Bound for C_7 in Lean 4"
+message: "If you use this formalization, please cite it using the metadata from this file."
+type: software
+license: Apache-2.0
+authors:
+  - given-names: Tyler
+    family-names: Wildberger
+    orcid: "https://orcid.org/0009-0004-8896-0539"
+repository-code: "https://github.com/TWildberger/green38-shannon-c7-lean"
+keywords:
+  - Lean 4
+  - Mathlib
+  - formalized mathematics
+  - Shannon capacity
+  - odd cycles
+  - Green open problems
+  - Polak-Schrijver construction
+  - CUDA combinatorics
+abstract: >-
+  Unconditional, sorry-free, native_decide-free, custom-axiom-free stock-Mathlib Lean 4.36.0
+  formalization of the Polak–Schrijver 367^(1/5) lower bound on the Shannon capacity of C_7
+  (Ben Green's Open Problem 38 / Terry Tao Optimization Constant 9a), matching
+  FormalConjectures/GreensOpenProblems/38.lean in google-deepmind/formal-conjectures verbatim on
+  all definitions and proving Green38.card_367_mem_validCardinalities_five,
+  Green38.validCardinalities_mul, Green38.validCardinalities_succ,
+  Green38.pow_367_div_five_mem_validCardinalities, Green38.pow_367_div_five_le_largestAdmissible,
+  and Green38.green_38.variants.best_lower (Green38.green_38_variants_best_lower).

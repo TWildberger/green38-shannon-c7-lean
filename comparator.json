@@ -1,0 +1,20 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Green38.green_38.test_zero_mem_validCardinalities",
+    "Green38.green_38.test_bound_above",
+    "Green38.card_367_mem_validCardinalities_five",
+    "Green38.validCardinalities_mul",
+    "Green38.validCardinalities_succ",
+    "Green38.pow_367_div_five_mem_validCardinalities",
+    "Green38.pow_367_div_five_le_largestAdmissible",
+    "Green38.green_38.variants.best_lower",
+    "Green38.green_38_variants_best_lower"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
